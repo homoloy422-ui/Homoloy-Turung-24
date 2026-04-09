@@ -14,7 +14,7 @@ const BackgroundGrid: React.FC = () => {
   return (
     <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden bg-neutral-950">
       {/* Main Background Image (Fixed) */}
-      <div className="absolute inset-0 opacity-60">
+      <div className="absolute inset-0 opacity-55">
         <img 
           src="https://misleading-copper-kxh6ju7dbg.edgeone.app/Dotted%20lattice%20on%20black%20background.png" 
           alt="Background" 
@@ -30,8 +30,8 @@ const BackgroundGrid: React.FC = () => {
         className="absolute inset-0 z-0 transition-opacity duration-300"
         style={{
           background: `
-            radial-gradient(800px circle at ${mousePos.x}px ${mousePos.y}px, rgba(37, 99, 235, 0.25), transparent 80%),
-            radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.12), transparent 60%)
+            radial-gradient(800px circle at ${mousePos.x}px ${mousePos.y}px, rgba(37, 99, 235, 0.20), transparent 80%),
+            radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.07), transparent 60%)
           `,
         }}
       />

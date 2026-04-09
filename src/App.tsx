@@ -90,7 +90,7 @@ export default function App() {
         </div>
         
         {/* Work Section */}
-        <section id="work" className="relative z-20 pt-32 pb-32 px-6 overflow-visible bg-black/40 backdrop-blur-[2px]">
+        <section id="work" className="relative z-20 pt-32 pb-[50vh] px-6 overflow-hidden bg-black/40 backdrop-blur-[2px]">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
               <motion.div
@@ -121,15 +121,25 @@ export default function App() {
               </motion.div>
             </div>
             
-            <div className="relative">
-              {PROJECTS.map((project, index) => (
-                <ProjectCard 
-                  key={project.id} 
-                  project={project} 
-                  index={index} 
-                  onView={setSelectedProject}
-                />
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {PROJECTS.map((project, index) => {
+                // Bento grid logic
+                let gridClass = "";
+                if (index === 0) gridClass = "md:col-span-1 h-[510px]"; // Swarashiya - Portrait
+                else if (index === 1) gridClass = "md:col-span-2 h-[510px]"; // Stratox - Landscape
+                else if (index === 2) gridClass = "md:col-span-2 h-[510px]"; // Hoychoy - Landscape
+                else if (index === 3) gridClass = "md:col-span-1 h-[510px]"; // Udemy - Portrait
+                
+                return (
+                  <ProjectCard 
+                    key={project.id} 
+                    project={project} 
+                    index={index} 
+                    onView={setSelectedProject}
+                    className={gridClass}
+                  />
+                );
+              })}
             </div>
           </div>
         </section>
